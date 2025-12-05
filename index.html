@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculus Trend Spotter (Static)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Calculus Trend Spotter</h1>
+      <p class="muted">Sumber Data: <span id="dataSource">Simulation</span></p>
+      <div class="controls">
+        <button id="btnRefresh">Update Data</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Harga & Fitted (Polynomial)</h2>
+        <canvas id="priceChart" height="200"></canvas>
+        <p class="note">Garisan biru = Raw, garis ungu = Fitted (polynomial degree 3)</p>
+      </section>
+
+      <section class="card small-grid">
+        <div>
+          <h3>Convexity (f'' last)</h3>
+          <div id="convexityValue" class="big-number">0.0000</div>
+        </div>
+        <div>
+          <h3>Stability Index</h3>
+          <div id="stabilityValue" class="big-number">0</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Second Derivative (f'')</h2>
+        <canvas id="secondChart" height="160"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Convexity Heatmap</h2>
+        <div id="heatmap" class="heatmap"></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>Sistem menggunakan Least Squares Polynomial Regression (derajat 3). Turunan kedua dihitung analitik.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
